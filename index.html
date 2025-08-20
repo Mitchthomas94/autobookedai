@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Autobook AI — Book more sales calls on autopilot</title>
+  <meta name="description" content="AI appointment setting for service businesses. More qualified calls, on autopilot." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22black%22/><text x=%2250%22 y=%2258%22 font-size=%2270%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Arial%22>A</text></svg>">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #0f172a; /* slate-900 */
+      --muted: #475569; /* slate-600 */
+      --line: #e2e8f0; /* slate-200 */
+      --soft: #f1f5f9; /* slate-100 */
+      --accent: #0f172a;
+      --green: #059669;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: var(--fg); background: var(--bg);
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    header {
+      position: sticky; top: 0; backdrop-filter: blur(6px);
+      background: rgba(255,255,255,0.7); border-bottom: 1px solid var(--line); z-index: 20;
+    }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding: 12px 0; }
+    .brand { display:flex; align-items:center; gap:12px; font-weight:600; }
+    .logo { width:36px; height:36px; border-radius:12px; background:black; color:white; display:grid; place-items:center; font-weight:800; }
+    .links a { color: inherit; text-decoration:none; margin-left:18px; font-size:14px; }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center;
+      background: var(--accent); color:#fff; padding: 10px 16px; border-radius:12px; text-decoration:none; border:none; cursor:pointer;
+    }
+    .btn.outline { background: transparent; color: var(--fg); border:1px solid var(--line); }
+    h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.15; margin: 0; }
+    h2 { font-size: clamp(22px, 3vw, 30px); margin: 0; }
+    p { color: var(--muted); }
+    section { padding: 56px 0; }
+    .grid { display:grid; gap:24px; }
+    @media(min-width: 900px){ .grid-2 { grid-template-columns: 1fr 1fr; } .grid-3 { grid-template-columns: repeat(3, 1fr); } .grid-4 { grid-template-columns: repeat(4, 1fr);} }
+    .card { border:1px solid var(--line); border-radius:20px; padding: 20px; background: #fff; }
+    .muted { color: var(--muted); }
+    .badge { display:inline-flex; border:1px solid var(--line); border-radius:999px; font-size:12px; padding:2px 8px; }
+    footer { border-top:1px solid var(--line); }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius:12px; border:1px solid var(--line); outline:none;
+    }
+    .kpi { font-weight:800; font-size:20px; }
+    .save { color: var(--green); font-weight:800; }
+    .list { list-style: none; padding:0; margin:0; }
+    .list li { display:flex; gap:8px; align-items:flex-start; margin:8px 0; }
+    .dot { margin-top: 7px; width:6px; height:6px; border-radius:999px; background:#000; flex:0 0 6px; }
+    small { color: #64748b; }
+    .center { text-align:center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">A</div>
+        <span>Autobook AI</span>
+      </div>
+      <nav class="links">
+        <a href="#features">Features</a>
+        <a href="#calculator">Savings</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#demo">Book a demo</a>
+      </nav>
+      <a class="btn" href="#demo">Get started</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section>
+      <div class="container grid grid-2">
+        <div>
+          <h1>Book more sales calls on autopilot.</h1>
+          <p style="margin-top:12px;">We build and run AI‑powered outreach that fills your calendar with qualified appointments. Done‑for‑you setup, messaging, and delivery.</p>
+          <div style="display:flex; gap:12px; margin-top:16px; flex-wrap:wrap;">
+            <a class="btn" href="#demo">Book a demo</a>
+            <a class="btn outline" href="#pricing">See pricing</a>
+          </div>
+          <small>No contracts • Cancel anytime • 7‑day sprint to first calls</small>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="badge">Get early access</div>
+            <h3 style="margin:8px 0 0 0;">Be first in line for launch + slots</h3>
+            <form onsubmit="return submitLead(event)" style="display:grid; gap:10px; margin-top:10px;">
+              <input type="email" id="leadEmail" placeholder="you@company.com" required />
+              <button class="btn" type="submit">Notify me / Book</button>
+              <small>We’ll never spam. Unsubscribe anytime.</small>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <div class="container grid grid-3">
+        <div class="card">
+          <div class="badge">Done‑for‑you</div>
+          <h3>Outreach that works</h3>
+          <p>Cold email, LinkedIn and SMS campaigns built, launched and managed for you.</p>
+        </div>
+        <div class="card">
+          <div class="badge">AI</div>
+          <h3>Personalisation at scale</h3>
+          <p>Hyper‑relevant icebreakers and follow‑ups that feel human at scale.</p>
+        </div>
+        <div class="card">
+          <div class="badge">Calendar</div>
+          <h3>Book directly to diary</h3>
+          <p>We integrate with Calendly/Google so qualified calls drop straight into your calendar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAVINGS CALCULATOR -->
+    <section id="calculator">
+      <div class="container">
+        <div class="card">
+          <h2>Estimate your savings</h2>
+          <p class="muted">See how much Autobook AI could save your business compared to in‑house or agency appointment setting.</p>
+          <div class="grid grid-2" style="margin-top:16px;">
+            <div class="grid" style="gap:12px;">
+              <div>
+                <label>Your current monthly spend (£)</label>
+                <input type="number" id="spend" placeholder="e.g. 5000" />
+              </div>
+              <div>
+                <label>Booked calls per month</label>
+                <input type="number" id="calls" placeholder="e.g. 40" />
+              </div>
+              <div>
+                <label>Choose Autobook plan</label>
+                <select id="plan">
+                  <option value="starter">Starter (£750 / 20 calls)</option>
+                  <option value="growth">Growth (£1500 / 50 calls)</option>
+                  <option value="custom">Custom (£3000 / 90 calls est.)</option>
+                </select>
+              </div>
+              <small>Assumes typical booked-call volumes for each tier.</small>
+            </div>
+            <div class="center" style="display:grid; place-items:center;">
+              <div id="result" class="muted">Enter your numbers to see savings.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="container center">
+        <h2>Simple pricing that scales with you</h2>
+        <p class="muted">No long contracts. Pause or cancel anytime.</p>
+        <div class="grid grid-3" style="margin-top:20px;">
+          <div class="card">
+            <div class="badge">Starter</div>
+            <div class="kpi">£750<span class="muted">/mo</span></div>
+            <p class="muted">Up to 20 appointments/mo</p>
+            <ul class="list">
+              <li><span class="dot"></span><span>Cold email + LinkedIn outreach</span></li>
+              <li><span class="dot"></span><span>AI personalised icebreakers</span></li>
+              <li><span class="dot"></span><span>Calendar + CRM handoff</span></li>
+              <li><span class="dot"></span><span>Weekly performance report</span></li>
+            </ul>
+            <p><a class="btn" href="#demo">Get started</a></p>
+          </div>
+          <div class="card" style="border-width:2px;">
+            <div class="badge">Most popular</div>
+            <div class="kpi">£1,500<span class="muted">/mo</span></div>
+            <p class="muted">Up to 50 appointments/mo</p>
+            <ul class="list">
+              <li><span class="dot"></span><span>Everything in Starter</span></li>
+              <li><span class="dot"></span><span>SMS follow‑ups</span></li>
+              <li><span class="dot"></span><span>Custom domains + warmup</span></li>
+              <li><span class="dot"></span><span>Dedicated success manager</span></li>
+            </ul>
+            <p><a class="btn" href="#demo">Scale me up</a></p>
+          </div>
+          <div class="card">
+            <div class="badge">Custom</div>
+            <div class="kpi">£3,000+<span class="muted">/mo</span></div>
+            <p class="muted">Higher volume campaigns</p>
+            <ul class="list">
+              <li><span class="dot"></span><span>Multi‑inbox sequencing</span></li>
+              <li><span class="dot"></span><span>Account‑based campaigns</span></li>
+              <li><span class="dot"></span><span>Sales playbooks + scripts</span></li>
+              <li><span class="dot"></span><span>Slack/WhatsApp alerts</span></li>
+            </ul>
+            <p><a class="btn" href="#demo">Talk to sales</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO -->
+    <section id="demo">
+      <div class="container">
+        <div class="card grid grid-2">
+          <div>
+            <h2>See it in action</h2>
+            <p class="muted">We’ll show you the exact playbooks and set realistic targets for your first 30 days.</p>
+            <ul class="list">
+              <li><span class="dot"></span><span>20–50 booked calls/mo typical across active clients*</span></li>
+              <li><span class="dot"></span><span>No lock‑ins; performance‑driven</span></li>
+              <li><span class="dot"></span><span>Tech stack: Apollo, Instantly, Clay, Zapier</span></li>
+            </ul>
+            <small>*Results vary by niche, offer quality and domain reputation.</small>
+          </div>
+          <div class="center" style="display:grid; place-items:center;">
+            <!-- Replace with your actual Calendly/Cal.com link -->
+            <a class="btn" href="https://calendly.com/" target="_blank" rel="noreferrer">Open booking page</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="padding:24px 0;">
+      <div style="display:grid; gap:16px; grid-template-columns:1fr; justify-content:space-between; align-items:center;">
+        <div>
+          <strong>Autobook AI</strong>
+          <p class="muted">AI appointment setting for service businesses. More qualified calls, on autopilot.</p>
+        </div>
+        <div>
+          <a href="mailto:hello@autobookai.co">hello@autobookai.co</a>
+        </div>
+      </div>
+      <div class="center"><small>© <span id="year"></span> Autobook AI. All rights reserved.</small></div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function submitLead(e){
+      e.preventDefault();
+      const email = document.getElementById('leadEmail').value.trim();
+      const subject = encodeURIComponent('Autobook AI — Early Access');
+      const body = encodeURIComponent('Hi Autobook AI team,%0D%0A%0D%0APlease keep me posted and book a demo with me.%0D%0A%0D%0AEmail: ' + email);
+      window.location.href = 'mailto:hello@autobookai.co?subject=' + subject + '&body=' + body;
+      return false;
+    }
+
+    function planCostPerCall(){
+      const plan = document.getElementById('plan').value;
+      if (plan === 'starter') return 750/20;
+      if (plan === 'growth') return 1500/50;
+      return 3000/90; // estimated for custom
+    }
+
+    function formatMoney(x){
+      return '£' + (Math.round(x*100)/100).toFixed(2);
+    }
+
+    function updateSavings(){
+      const spend = parseFloat(document.getElementById('spend').value);
+      const calls = parseInt(document.getElementById('calls').value);
+      const result = document.getElementById('result');
+      if (isNaN(spend) || isNaN(calls) || calls <= 0){
+        result.className = 'muted';
+        result.textContent = 'Enter your numbers to see savings.';
+        return;
+      }
+      const costPerCallCurrent = spend / calls;
+      const autobookCPC = planCostPerCall();
+      const savingsPerCall = costPerCallCurrent - autobookCPC;
+      const totalSavings = savingsPerCall * calls;
+
+      if (savingsPerCall <= 0){
+        result.innerHTML = '<div><div class=\"kpi\">No savings at current inputs</div><small>Try a different plan or check your current costs.</small></div>';
+      } else {
+        result.innerHTML = '<div><div class=\"kpi\">Current cost per call: ' + formatMoney(costPerCallCurrent) + '</div>' +
+          '<div class=\"kpi\">Autobook AI cost per call: ' + formatMoney(autobookCPC) + '</div>' +
+          '<div class=\"save\" style=\"margin-top:8px;\">You save ~' + formatMoney(savingsPerCall) + ' per call</div>' +
+          '<div class=\"save\">~' + formatMoney(totalSavings).replace('.00','') + ' saved per month</div></div>';
+      }
+    }
+
+    document.getElementById('spend').addEventListener('input', updateSavings);
+    document.getElementById('calls').addEventListener('input', updateSavings);
+    document.getElementById('plan').addEventListener('change', updateSavings);
+  </script>
+</body>
+</html>
